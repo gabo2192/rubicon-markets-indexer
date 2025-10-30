@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
+name: rubicon-liquid-staking
+networks:
+- id: 1329
+  start_block: 175800000
+  rpc: https://evm-rpc.sei-apis.com
+
+  contracts:
+  - name: Yei_PoolProxy
+    address:
+    - 0x4a4d9abD36F923cBA0Af62A39C01dEC2944fb638
+    handler: src/handlers/lending/YeiPoolProxyHandler.ts
+    events:
+    - event: Supply(address indexed reserve, address user, address indexed onBehalfOf, uint256 amount, uint16 indexed referralCode)
+      field_selection:
+        transaction_fields:
+          - hash
+    - event: Withdraw(address indexed reserve, address indexed user, address indexed to, uint256 amount)
+      field_selection:
+        transaction_fields:
+          - hash
+    - event: Borrow(address indexed reserve, address user, address indexed onBehalfOf, uint256 amount, uint8 interestRateMode, uint256 borrowRate, uint16 indexed referralCode)
+      field_selection:
+        transaction_fields:
+          - hash
+    - event: Repay(address indexed reserve, address indexed user, address indexed repayer, uint256 amount, bool useATokens)
+      field_selection:
+        transaction_fields:
+          - hash
+  - name: Takara_tSEI
+    address:
+    - 0xA26b9BFe606d29F16B5Aecf30F9233934452c4E2
+    handler: src/handlers/lending/takara/TakaraSEIHandler.ts
+    events:
+    - event: Mint(address minter, uint256 mintAmount, uint256 mintTokens)
+      field_selection:
+        transaction_fields:
+          - hash
+    - event: Redeem(address redeemer, uint256 redeemAmount, uint256 redeemTokens)
+      field_selection:
+        transaction_fields:
+          - hash
+    - event: Borrow(address borrower, uint256 borrowAmount, uint256 accountBorrows, uint256 totalBorrows)
+      field_selection:
+        transaction_fields:
+          - hash
+    - event: RepayBorrow(address payer, address borrower, uint256 repayAmount, uint256 accountBorrows, uint256 totalBorrows)
+      field_selection:
+        transaction_fields:
+          - hash
+  - name: Takara_tnUSDC
+    address:
+    - 0xd1E6a6F58A29F64ab2365947ACb53EfEB6Cc05e0
+    handler: src/handlers/lending/takara/TakaraUSDCHandler.ts
+    events:
+    - event: Mint(address minter, uint256 mintAmount, uint256 mintTokens)
+      field_selection:
+        transaction_fields:
+          - hash
+    - event: Redeem(address redeemer, uint256 redeemAmount, uint256 redeemTokens)
+      field_selection:
+        transaction_fields:
+          - hash
+    - event: Borrow(address borrower, uint256 borrowAmount, uint256 accountBorrows, uint256 totalBorrows)
+      field_selection:
+        transaction_fields:
+          - hash
+    - event: RepayBorrow(address payer, address borrower, uint256 repayAmount, uint256 accountBorrows, uint256 totalBorrows)
+      field_selection:
+        transaction_fields:
+          - hash
+  - name: DragonSwap_V3_NonfungiblePositionManager
+    address:
+    - 0xa7FDcBe645d6b2B98639EbacbC347e2B575f6F70
+    handler: src/handlers/liquidity/DragonSwapV3Handler.ts
+    events:
+    - event: Transfer(address indexed from, address indexed to, uint256 indexed tokenId)
+      field_selection:
+        transaction_fields:
+          - hash
+    - event: IncreaseLiquidity(uint256 indexed tokenId, uint128 liquidity, uint256 amount0, uint256 amount1)
+      field_selection:
+        transaction_fields:
+          - hash
+          - from
+    - event: DecreaseLiquidity(uint256 indexed tokenId, uint128 liquidity, uint256 amount0, uint256 amount1)
+      field_selection:
+        transaction_fields:
+          - hash
+  - name: Carbon_Controller
+    address:
+    - 0xe4816658ad10bF215053C533cceAe3f59e1f1087
+    handler: src/handlers/liquidity/carbon/CarbonControllerHandler.ts
+    events:
+    - event: StrategyCreated(uint256 id, address indexed owner, address indexed token0, address indexed token1, (uint128,uint128,uint64,uint64) order0, (uint128,uint128,uint64,uint64) order1)
+      field_selection:
+        transaction_fields:
+          - hash
+    - event: StrategyUpdated(uint256 indexed id, address indexed token0, address indexed token1, (uint128,uint128,uint64,uint64) order0, (uint128,uint128,uint64,uint64) order1, uint8 reason)
+      field_selection:
+        transaction_fields:
+          - hash
+    - event: StrategyDeleted(uint256 id, address indexed owner, address indexed token0, address indexed token1, (uint128,uint128,uint64,uint64) order0, (uint128,uint128,uint64,uint64) order1)
+      field_selection:
+        transaction_fields:
+          - hash
+  - name: Carbon_Voucher721
+    address:
+    - 0xA4682A2A5Fe02feFF8Bd200240A41AD0E6EaF8d5
+    handler: src/handlers/liquidity/carbon/CarbonVoucher721Handler.ts
+    events:
+    - event: Transfer(address indexed from, address indexed to, uint256 indexed tokenId)
+      field_selection:
+        transaction_fields:
+          - hash
+
+unordered_multichain_mode: true
+preload_handlers: true

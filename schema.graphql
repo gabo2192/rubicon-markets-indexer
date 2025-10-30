@@ -1,0 +1,6 @@
+type MappingKV {
+  id: ID!
+  key: String!
+  value: String!
+  updatedAt: BigInt!
+}
